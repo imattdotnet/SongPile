@@ -4,7 +4,9 @@ A lightweight, serverless web application designed for songwriters and performin
 
 | Component | Version | Specification / Status |
 | :--- | :--- | :--- |
+| **README Specification** | `v1.2.0` | Production Specification & SongPile 2.0 Roadmap |
 | **SongPile Web App** | `v1.5.0` | Production Standalone Client (HTML5 / Vanilla JS / Web Audio) |
+| **SongPile Planned Target** | `v2.0.0` | Simplified Main Interface + Dedicated Stompbox Panel Architecture |
 | **songs.json Master Catalog** | `v1.0.0` | 48 Unique Original Songs · Music & Lyrics by Matthew Brandabur |
 | **Deployment Target** | GitHub Pages | Static, Zero-Dependency Client-Side Host |
 | **Audio Architecture** | Relative `/audio/` | Same-Origin HTTP Range Streaming (CORS-Free) |
@@ -22,7 +24,7 @@ The application runs entirely in the client browser with zero server dependencie
 ├── index.html         # Application client (Single-page app, v1.5.0)
 ├── songs.json         # Master repertoire catalog (v1.0.0, 48 original songs)
 ├── audio/             # Physical audio recordings & acoustic reference takes (.mp3, .m4a, .wav)
-└── README.md          # Technical documentation and system specification
+└── README.md          # Technical documentation, version records & roadmap
 ```
 
 ---
@@ -139,3 +141,43 @@ https://<your-username>.github.io/<repository-name>/?mode=performer
 2. Save the files into the `audio/` directory (e.g., `audio/sandy-water.mp3`).
 3. Commit and push the files to GitHub.
 4. Reference the relative path (`audio/sandy-water.mp3`) inside `songs.json` under the song's `audios` array.
+
+---
+
+## 6. Planned Features for SongPile 2.0
+
+SongPile 2.0 introduces an intentional architectural separation between the fast live-performance stage reader and the administrative songwriting workbench. By offloading management workflows to a standalone panel, the primary interface remains focused, lightweight, and clutter-free during performances.
+
+### 6.1. Simplified Main Page (`index.html`)
+The main screen of SongPile 2.0 will be redesigned around immediate stage utility:
+
+1. **Header Telemetry**:
+   * Prominently display active version numbers for both the web app (`v2.0.0`) and the canonical catalog (`songs.json`).
+   * Display live last-modified timestamp telemetry for data freshness verification.
+2. **Streamlined Repertoire Command Bar**:
+   * Clear, uncluttered direct links to core workflows:
+     * **SetList Editor** link
+     * **Add Song** action
+     * **Browse Audio** (`/audio/` repository inspector)
+     * **Browse Lyrics** (fast chord chart finder)
+     * **Mode: Performer / Editor** unified toggle button (one single click switches between full edit mode and locked, distraction-free stage reader mode).
+3. **Standardized Song Cards**:
+   * Consistent preview metadata visible across every card: Musical Key, Tempo (BPM), and the first 3 to 10 chords of the progression.
+   * Action controls:
+     * **Listen** button: Instant inline auditioning of authentic audio files.
+     * **+ Set** button: One-tap addition of the song into the active gig setlist.
+   * Direct editing navigation: Clicking the **Song Title** opens the editor directly for that composition.
+
+### 6.2. The Stompbox Panel (Dedicated Utility Hub)
+To prevent navigation bloat on the main page, secondary and administrative utilities are grouped into a dedicated **Stompbox Panel** designed as its own standalone page/modal (`stompbox.html` or dedicated sub-view):
+
+* **Top-Level Navigation**: A prominent **Stompbox** button on the main navigation bar links directly into the panel.
+* **Core Stompbox Functions**:
+  1. **Setlist Editor**: Advanced set sequence ordering, total show duration calculation, intermission breaks, and set-building tools.
+  2. **Theme Switcher**: Instant aesthetic toggle between Modern Dark and Vintage PLATO Amber Glow modes.
+  3. **Snapshot & Sync**: Administrative control over the rolling 15-snapshot history, JSON backup downloads, and catalog restores.
+  4. **Rights Manager**: Comprehensive intellectual property tracking to record lyric copyright, musical composition copyright, performing rights organization (PRO) affiliations, and sound recording performance rights where available.
+
+### 6.3. Strict Catalog Purity in `songs.json`
+* **Zero Artificial Entries**: Total elimination of mock, generated, or placeholder demo seeds (e.g., *Browbeaters Waltz*).
+* **Authentic Grounding**: The catalog strictly comprises verified original compositions authored and composed by Matthew Brandabur, ensuring that every entry corresponds to an actual musical work.
